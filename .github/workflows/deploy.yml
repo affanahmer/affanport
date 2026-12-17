@@ -35,6 +35,9 @@ jobs:
 
       - name: Build static website
         run: npm run build
+        
+      - name: Disable Jekyll processing
+        run: touch ./out/.nojekyll
 
       - name: Upload website
         uses: actions/upload-pages-artifact@v3
