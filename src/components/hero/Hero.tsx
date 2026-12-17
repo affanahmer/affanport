@@ -2,10 +2,10 @@
 
 import { useEffect, useRef, useState } from "react";
 import { PROFILE } from "@/lib/data";
+import { scrollToTarget } from "@/lib/scroll";
 
 export function Hero() {
   const videoRef = useRef<HTMLVideoElement>(null);
-  const [isPlaying, setIsPlaying] = useState(false);
   const [isMuted, setIsMuted] = useState(true);
   const [needsInteraction, setNeedsInteraction] = useState(false);
 
@@ -20,26 +20,22 @@ export function Hero() {
     const playPromise = vid.play();
     if (playPromise !== undefined) {
       playPromise.then(() => {
-        setIsPlaying(true);
         setIsMuted(false);
-      }).catch(error => {
+      }).catch(() => {
         // Autoplay blocked, fallback to muted
         vid.muted = true;
         vid.play().then(() => {
-          setIsPlaying(true);
           setIsMuted(true);
           setNeedsInteraction(true);
-        });
+        }).catch(() => {});
       });
     }
 
     const observer = new IntersectionObserver(([entry]) => {
       if (entry.intersectionRatio < 0.35) {
         vid.pause();
-        setIsPlaying(false);
       } else {
-        vid.play();
-        setIsPlaying(true);
+        vid.play().catch(() => {});
       }
     }, { threshold: [0.35] });
 
@@ -228,8 +224,8 @@ export function Hero() {
       <div className="hero-content">
         <h1 className="hero-role rv">{PROFILE.role}.</h1>
         <div className="hero-ctas rv">
-          <a href="#work" className="btn-primary">Explore work</a>
-          <a href="#contact" className="btn-secondary">Let's talk</a>
+          <a href="#work" className="btn-primary" onClick={(e) => { e.preventDefault(); scrollToTarget('#work'); }}>Explore work</a>
+          <a href="#contact" className="btn-secondary" onClick={(e) => { e.preventDefault(); scrollToTarget('#contact'); }}>Let&apos;s talk</a>
           <a href={PROFILE.resumePath} className="btn-secondary" download>Résumé &darr;</a>
         </div>
       </div>

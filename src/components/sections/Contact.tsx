@@ -1,16 +1,22 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import { PROFILE } from "@/lib/data";
 import { scrollToTarget } from "@/lib/scroll";
 
 export function Contact() {
   const [copied, setCopied] = useState(false);
 
-  const handleCopy = () => {
-    navigator.clipboard.writeText(PROFILE.email);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+  const handleCopy = async () => {
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(PROFILE.email);
+      }
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // Clipboard access denied or unavailable
+    }
   };
 
   const title1 = "Let's build".split("");
@@ -69,9 +75,10 @@ export function Contact() {
         }
         
         .email-link {
-          font-size: clamp(2rem, 5vw, 4rem);
+          font-size: clamp(1.25rem, 4.5vw, 4rem);
           font-weight: 500;
           letter-spacing: -0.02em;
+          overflow-wrap: anywhere;
           text-decoration: underline;
           text-underline-offset: 8px;
           text-decoration-thickness: 2px;
@@ -165,7 +172,7 @@ export function Contact() {
       <div className="section-tag rv">05 — Contact</div>
 
       <div className="contact-content">
-        <div className="spinning-badge rv" style={{ '--i': 1 } as any}>
+        <div className="spinning-badge rv" style={{ '--i': 1 } as CSSProperties}>
           <svg viewBox="0 0 100 100" width="120" height="120">
             <path id="circlePath" d="M 50, 50 m -35, 0 a 35,35 0 1,1 70,0 a 35,35 0 1,1 -70,0" fill="transparent" />
             <text className="spinning-text" fill="var(--ink)" fontSize="12" letterSpacing="4.5" fontWeight="500">
@@ -176,7 +183,7 @@ export function Contact() {
           </svg>
         </div>
 
-        <h2 className="contact-heading rv" style={{ '--i': 2 } as any}>
+        <h2 className="contact-heading rv" style={{ '--i': 2 } as CSSProperties}>
           <div className="heading-line">
             {title1.map((char, i) => (
               <span key={i} className="hop-char">{char === " " ? "\u00A0" : char}</span>
@@ -189,7 +196,7 @@ export function Contact() {
           </div>
         </h2>
 
-        <div className="contact-details rv" style={{ '--i': 3 } as any}>
+        <div className="contact-details rv" style={{ '--i': 3 } as CSSProperties}>
           <div className="email-group">
             <a href={`mailto:${PROFILE.email}`} className="email-link">
               {PROFILE.email}
@@ -207,7 +214,7 @@ export function Contact() {
         </div>
       </div>
 
-      <div className="footer-bottom rv" style={{ '--i': 4 } as any}>
+      <div className="footer-bottom rv" style={{ '--i': 4 } as CSSProperties}>
         <div>© 2026 {PROFILE.name}</div>
         <button className="back-top" onClick={() => scrollToTarget('#hero')}>Back to top ↑</button>
         <div>Built with Next.js</div>

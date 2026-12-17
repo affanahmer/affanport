@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect } from "react";
 import { SmoothScroll } from "@/lib/scroll";
 import { Navigation } from "@/components/Navigation";
 import { Hero } from "@/components/hero/Hero";

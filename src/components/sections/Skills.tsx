@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import { SKILL_GROUPS } from "@/lib/data";
 import { TechLogo } from "@/components/ui/TechLogo";
 
@@ -226,11 +226,11 @@ export function Skills() {
 
       <div className="skills-header">
         <div className="section-tag rv">02 — Skills</div>
-        <h2 className="h2-heading rv" style={{ '--i': 1 } as any}>
+        <h2 className="h2-heading rv" style={{ '--i': 1 } as CSSProperties}>
           The periodic table of my <i>stack.</i>
         </h2>
 
-        <div className="filter-chips rv" style={{ '--i': 2 } as any}>
+        <div className="filter-chips rv" style={{ '--i': 2 } as CSSProperties}>
           {families.map(f => (
             <button 
               key={f}
@@ -250,11 +250,9 @@ export function Skills() {
             const cols = 8;
             const row = Math.floor(i / cols);
             const col = i % cols;
-            // diagonal wave reveal
-            const delay = (row + col) * 0.04;
 
             return (
-              <div key={skill.name} className="rv" style={{ '--i': (row + col) * 0.4 } as any}>
+              <div key={skill.name} className="rv" style={{ '--i': (row + col) * 0.4 } as CSSProperties}>
                 <div 
                   className={`element-tile ${isDimmed ? 'dimmed' : ''}`}
                   onMouseEnter={() => setInspectedSkill(skill)}
@@ -270,7 +268,7 @@ export function Skills() {
           })}
         </div>
 
-        <div className="inspector-panel rv" style={{ '--i': 5 } as any}>
+        <div className="inspector-panel rv" style={{ '--i': 5 } as CSSProperties}>
           {inspectedSkill ? (
             <div className="inspector-content" key={inspectedSkill.name}>
               <div className="inspector-logo">

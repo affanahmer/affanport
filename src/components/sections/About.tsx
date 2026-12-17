@@ -1,15 +1,18 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
+import Image from "next/image";
 import { PROFILE, EDUCATION, EXPERIENCE } from "@/lib/data";
+import { usePrefersReducedMotion } from "@/lib/hooks";
 
 export function About() {
   const cardRef = useRef<HTMLDivElement>(null);
   const [flipped, setFlipped] = useState(false);
+  const isReduced = usePrefersReducedMotion();
 
   useEffect(() => {
     const card = cardRef.current;
-    if (!card) return;
+    if (!card || isReduced) return;
 
     let targetX = 0;
     let targetY = 0;
@@ -72,7 +75,7 @@ export function About() {
       window.removeEventListener("pointerleave", handlePointerLeave);
       cancelAnimationFrame(animationId);
     };
-  }, []);
+  }, [isReduced]);
 
   const currentRole = EXPERIENCE.length > 0 ? EXPERIENCE[0].title : "Developer";
   const recentEdu = EDUCATION.length > 0 ? EDUCATION[0].title : "";
@@ -371,8 +374,8 @@ export function About() {
       <div className="section-tag rv">01 — About</div>
       
       <div className="about-grid">
-        <div className="about-col rv" style={{ '--i': 1 } as any}>
-          <h2 className="about-lead">Hi, I'm {PROFILE.name}.</h2>
+        <div className="about-col rv" style={{ '--i': 1 } as CSSProperties}>
+          <h2 className="about-lead">Hi, I&apos;m {PROFILE.name}.</h2>
           <p className="about-text">{PROFILE.resumeSummary}</p>
           
           <div className="about-links">
@@ -382,7 +385,7 @@ export function About() {
           </div>
         </div>
 
-        <div className="id-container rv" style={{ '--i': 2 } as any}>
+        <div className="id-container rv" style={{ '--i': 2 } as CSSProperties}>
           <div className="lanyard-strap">
             <div className="lanyard-text">{PROFILE.name} · {currentRole} · </div>
           </div>
@@ -391,16 +394,24 @@ export function About() {
           <div 
             className={`id-card-wrapper ${flipped ? 'is-flipped' : ''}`} 
             ref={cardRef}
+            role="button"
+            aria-label="Flip developer ID card"
+            aria-pressed={flipped}
             tabIndex={0}
             onClick={() => setFlipped(!flipped)}
-            onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') setFlipped(!flipped); }}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                setFlipped(!flipped);
+              }
+            }}
           >
             <div className="id-card-inner">
               <div className="id-card-face">
                 <div className="id-top-band">DEVELOPER ID</div>
                 <div className="id-photo-container">
                   <div className="id-photo-frame">
-                    <img src="/portrait-bust.webp" alt={PROFILE.name} className="id-photo" />
+                    <Image src="/portrait-bust.webp" alt={PROFILE.name} width={128} height={156} className="id-photo" />
                   </div>
                 </div>
                 <div className="id-details">
@@ -441,7 +452,7 @@ export function About() {
           </div>
         </div>
 
-        <div className="about-col rv" style={{ '--i': 3 } as any}>
+        <div className="about-col rv" style={{ '--i': 3 } as CSSProperties}>
           <div>
             <div className="fact-row">
               <span className="fact-label">Location</span>
@@ -462,7 +473,7 @@ export function About() {
           </div>
           
           <div className="fact-quote">
-            "Eager to contribute solid full-stack fundamentals and hands-on project experience to a collaborative engineering team."
+            &ldquo;Eager to contribute solid full-stack fundamentals and hands-on project experience to a collaborative engineering team.&rdquo;
           </div>
         </div>
       </div>

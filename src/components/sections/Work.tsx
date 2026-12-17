@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
+import Image from "next/image";
 import { PROJECTS } from "@/lib/data";
 import { TechLogo } from "@/components/ui/TechLogo";
 
@@ -144,7 +145,12 @@ export function Work() {
           flex: 1;
           display: flex;
           flex-direction: column;
-          min-width: 300px;
+          min-width: 0;
+        }
+        @media (min-width: 1024px) {
+          .panel-left {
+            min-width: 260px;
+          }
         }
         .panel-kicker {
           font-family: var(--font-mono);
@@ -222,6 +228,67 @@ export function Work() {
           min-height: 300px;
           box-shadow: inset 0 0 0 1px var(--line);
         }
+        .panel-right.has-image {
+          flex: 1.45;
+          min-height: 220px;
+          padding: clamp(16px, 2.5vw, 28px);
+          background: radial-gradient(circle at 50% 45%, #181820 0%, #09090d 100%);
+          box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+        }
+        .preview-frame {
+          width: 100%;
+          border-radius: 12px;
+          overflow: hidden;
+          background: #0d0d12;
+          box-shadow: 0 24px 48px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.1);
+        }
+        .preview-chrome {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          padding: 10px 14px;
+          background: rgba(255, 255, 255, 0.04);
+          border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .preview-dots {
+          display: flex;
+          align-items: center;
+          gap: 6px;
+        }
+        .preview-dots span {
+          width: 8px;
+          height: 8px;
+          border-radius: 50%;
+          background: rgba(255, 255, 255, 0.22);
+        }
+        .preview-badge {
+          font-family: var(--font-mono);
+          font-size: 10px;
+          letter-spacing: 0.08em;
+          text-transform: uppercase;
+          color: rgba(255, 255, 255, 0.55);
+        }
+        .preview-media {
+          overflow: hidden;
+          background: #09090d;
+        }
+        .preview-img {
+          display: block;
+          width: 100%;
+          height: auto;
+          transition: transform 0.6s var(--ease);
+        }
+        .panel.is-active .preview-frame:hover .preview-img {
+          transform: scale(1.02);
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .preview-img {
+            transition: none;
+          }
+          .panel.is-active .preview-frame:hover .preview-img {
+            transform: none;
+          }
+        }
         /* Clip path wipe reveal */
         .panel.is-active .panel-right {
           animation: wipe 0.8s var(--ease) forwards;
@@ -291,12 +358,12 @@ export function Work() {
 
       <div className="work-header">
         <div className="section-tag rv">03 — Selected work</div>
-        <h2 className="h2-heading rv" style={{ '--i': 1 } as any}>
-          Things I've <i>built.</i>
+        <h2 className="h2-heading rv" style={{ '--i': 1 } as CSSProperties}>
+          Things I&apos;ve <i>built.</i>
         </h2>
       </div>
 
-      <div className="gallery-container rv" style={{ '--i': 2 } as any}>
+      <div className="gallery-container rv" style={{ '--i': 2 } as CSSProperties}>
         {PROJECTS.map((proj, i) => {
           const isActive = activeIndex === i;
           return (
@@ -352,29 +419,54 @@ export function Work() {
                   )}
                 </div>
 
-                <div className="panel-right">
-                  <div className="ui-label">Illustrative UI</div>
-                  
-                  {/* Generic wireframe UI */}
-                  <div className="ui-wireframe">
-                    <div className="ui-header" />
-                    <div className="ui-row">
-                      <div className="ui-box" />
-                      <div className="ui-lines">
-                        <div className="ui-line" style={{ width: '100%' }} />
-                        <div className="ui-line" style={{ width: '80%' }} />
-                        <div className="ui-line" style={{ width: '60%' }} />
+                <div className={`panel-right ${proj.image ? 'has-image' : ''}`}>
+                  {proj.image ? (
+                    <div className="preview-frame">
+                      <div className="preview-chrome">
+                        <div className="preview-dots" aria-hidden="true">
+                          <span />
+                          <span />
+                          <span />
+                        </div>
+                        <span className="preview-badge">Interface Preview</span>
+                      </div>
+                      <div className="preview-media">
+                        <Image
+                          src={proj.image}
+                          alt={`${proj.title} interface preview`}
+                          width={1875}
+                          height={942}
+                          sizes="(max-width: 1023px) 100vw, 55vw"
+                          className="preview-img"
+                        />
                       </div>
                     </div>
-                    <div className="ui-row">
-                      <div className="ui-box" />
-                      <div className="ui-lines">
-                        <div className="ui-line" style={{ width: '90%' }} />
-                        <div className="ui-line" style={{ width: '70%' }} />
-                        <div className="ui-line" style={{ width: '50%' }} />
+                  ) : (
+                    <>
+                      <div className="ui-label">Illustrative UI</div>
+                      
+                      {/* Generic wireframe UI */}
+                      <div className="ui-wireframe">
+                        <div className="ui-header" />
+                        <div className="ui-row">
+                          <div className="ui-box" />
+                          <div className="ui-lines">
+                            <div className="ui-line" style={{ width: '100%' }} />
+                            <div className="ui-line" style={{ width: '80%' }} />
+                            <div className="ui-line" style={{ width: '60%' }} />
+                          </div>
+                        </div>
+                        <div className="ui-row">
+                          <div className="ui-box" />
+                          <div className="ui-lines">
+                            <div className="ui-line" style={{ width: '90%' }} />
+                            <div className="ui-line" style={{ width: '70%' }} />
+                            <div className="ui-line" style={{ width: '50%' }} />
+                          </div>
+                        </div>
                       </div>
-                    </div>
-                  </div>
+                    </>
+                  )}
                 </div>
               </div>
             </div>

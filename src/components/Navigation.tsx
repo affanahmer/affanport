@@ -47,6 +47,9 @@ export function Navigation() {
     } else {
       document.body.style.overflow = '';
     }
+    return () => {
+      document.body.style.overflow = '';
+    };
   }, [menuOpen]);
 
   useEffect(() => {
@@ -58,16 +61,22 @@ export function Navigation() {
   }, [menuOpen]);
 
   useEffect(() => {
-    if (activeSection && navPillRef.current && indicatorRef.current) {
-      const activeLink = navPillRef.current.querySelector(`[data-href="#${activeSection}"]`) as HTMLElement;
-      if (activeLink) {
-        indicatorRef.current.style.width = `${activeLink.offsetWidth}px`;
-        indicatorRef.current.style.transform = `translateX(${activeLink.offsetLeft}px)`;
-        indicatorRef.current.style.opacity = '1';
-      } else {
-        indicatorRef.current.style.opacity = '0';
+    const updateIndicator = () => {
+      if (activeSection && navPillRef.current && indicatorRef.current) {
+        const activeLink = navPillRef.current.querySelector(`[data-href="#${activeSection}"]`) as HTMLElement | null;
+        if (activeLink) {
+          indicatorRef.current.style.width = `${activeLink.offsetWidth}px`;
+          indicatorRef.current.style.transform = `translateX(${activeLink.offsetLeft}px)`;
+          indicatorRef.current.style.opacity = '1';
+        } else {
+          indicatorRef.current.style.opacity = '0';
+        }
       }
-    }
+    };
+
+    updateIndicator();
+    window.addEventListener('resize', updateIndicator);
+    return () => window.removeEventListener('resize', updateIndicator);
   }, [activeSection]);
 
   const initials = PROFILE.name.split(' ').map(n => n[0]).join('');
@@ -197,10 +206,14 @@ export function Navigation() {
           flex-direction: column;
           padding: 24px var(--gutter);
           clip-path: circle(0% at 100% 0);
-          transition: clip-path 0.6s var(--ease);
+          pointer-events: none;
+          visibility: hidden;
+          transition: clip-path 0.6s var(--ease), visibility 0.6s var(--ease);
         }
         .mobile-menu.is-open {
           clip-path: circle(150% at 100% 0);
+          pointer-events: auto;
+          visibility: visible;
         }
         .mobile-header {
           display: flex;
@@ -271,9 +284,9 @@ export function Navigation() {
         </button>
       </nav>
 
-      <div className={`mobile-menu ${menuOpen ? 'is-open' : ''}`}>
+      <div className={`mobile-menu ${menuOpen ? 'is-open' : ''}`} aria-hidden={!menuOpen}>
         <div className="mobile-header">
-          <button className="menu-btn" onClick={() => setMenuOpen(false)}>Close</button>
+          <button className="menu-btn" onClick={() => setMenuOpen(false)} tabIndex={menuOpen ? 0 : -1}>Close</button>
         </div>
         <div className="mobile-links">
           {NAV.map((item, i) => (
@@ -281,6 +294,7 @@ export function Navigation() {
               key={item.href} 
               href={item.href}
               className="mobile-link"
+              tabIndex={menuOpen ? 0 : -1}
               style={{ transitionDelay: `${i * 0.05 + 0.2}s` }}
               onClick={(e) => {
                 e.preventDefault();

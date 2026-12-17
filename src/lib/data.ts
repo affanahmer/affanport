@@ -10,7 +10,7 @@ export const PROFILE = {
   resumeSummary: "Fresh Computer Science graduate and passionate MERN Stack Developer skilled in MongoDB, Express.js, React, and Node.js. Experienced in building responsive web applications, developing RESTful APIs, and implementing user-focused digital solutions. Eager to contribute solid full-stack fundamentals and hands-on project experience to a collaborative engineering team.",
   github: "https://github.com/affanahmer",
   linkedin: "https://linkedin.com/in/affan-ahmer-b34779347",
-  resumePath: "/resume-1.pdf"
+  resumePath: "/Resume.pdf"
 };
 
 export const NAV = [
@@ -113,6 +113,7 @@ export const PROJECTS = [
       "Skill/goal-based search algorithms"
     ],
     tech: ["Next.js", "Tailwind CSS", "OpenAI API", "Vector Database"],
+    image: "/projects/collabryx.jpg",
     github: null
   },
   {
@@ -126,6 +127,7 @@ export const PROJECTS = [
       "Reporting modules"
     ],
     tech: ["MongoDB", "Express.js", "React.js", "Node.js (MERN)"],
+    image: null,
     github: null
   },
   {
@@ -139,6 +141,7 @@ export const PROJECTS = [
       "Dynamic trip recommendations"
     ],
     tech: ["React", "MongoDB", "OpenAI API"],
+    image: null,
     github: null
   },
   {
@@ -153,6 +156,7 @@ export const PROJECTS = [
       "Thermal receipt printing"
     ],
     tech: ["React Native", "Supabase", "SQLite"],
+    image: null,
     github: null
   }
 ];

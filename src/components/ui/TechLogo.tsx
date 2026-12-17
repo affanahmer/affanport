@@ -1,8 +1,11 @@
 "use client";
 
+import Image from "next/image";
+
 const BRAND_MAP: Record<string, string> = {
   "JavaScript (ES6+)": "javascript",
   "React": "react",
+  "React.js": "react",
   "React Native": "react",
   "Node.js": "nodejs",
   "Express.js": "expressjs",
@@ -15,13 +18,10 @@ const BRAND_MAP: Record<string, string> = {
   "Git": "git",
   "GitHub": "github",
   "Linux": "linux",
-  "Supabase": "supabase"
-};
-
-const CONCEPT_MAP: Record<string, boolean> = {
-  "Claude Code": true,
-  "Cursor AI": true,
-  "Antigravity": true,
+  "Supabase": "supabase",
+  "Claude Code": "claude",
+  "Cursor AI": "cursor",
+  "Antigravity": "antigravity"
 };
 
 export function isBrand(name: string) {
@@ -31,11 +31,12 @@ export function isBrand(name: string) {
 export function TechLogo({ name, size = 150 }: { name: string; size?: number }) {
   if (BRAND_MAP[name]) {
     return (
-      <img 
-        src={`/logos/${BRAND_MAP[name]}.svg`} 
-        alt={`${name} logo`} 
-        width={size} 
+      <Image
+        src={`/logos/${BRAND_MAP[name]}.svg`}
+        alt={`${name} logo`}
+        width={size}
         height={size}
+        unoptimized
         style={{ objectFit: 'contain' }}
       />
     );

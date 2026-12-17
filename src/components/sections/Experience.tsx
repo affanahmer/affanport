@@ -1,8 +1,8 @@
 "use client";
 
-import { useRef, useEffect, useState } from "react";
+import { useRef, useEffect, useState, type CSSProperties } from "react";
 import { TIMELINE } from "@/lib/data";
-import { useScrollProgress } from "@/lib/hooks";
+import { scrollToTarget } from "@/lib/scroll";
 
 export function Experience() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -186,7 +186,7 @@ export function Experience() {
 
       <div className="exp-header">
         <div className="section-tag rv">04 — Experience</div>
-        <h2 className="h2-heading rv" style={{ '--i': 1 } as any}>
+        <h2 className="h2-heading rv" style={{ '--i': 1 } as CSSProperties}>
           My <i>journey.</i>
         </h2>
       </div>
@@ -219,7 +219,7 @@ export function Experience() {
 
         <div className={`timeline-item ${progress > 0.9 ? 'is-active' : ''}`}>
           <div className="timeline-dot" />
-          <a href="#contact" className="timeline-content timeline-next">
+          <a href="#contact" className="timeline-content timeline-next" onClick={(e) => { e.preventDefault(); scrollToTarget('#contact'); }}>
             <span className="next-text">Next — Your team?</span>
           </a>
         </div>
